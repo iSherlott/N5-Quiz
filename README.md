@@ -1,44 +1,36 @@
-# Quiz JLPT N5 — site (deploy no GitHub Pages)
+# N5-Quiz
 
-PWA estático (HTML/CSS/JS). Não tem build: os arquivos da raiz **são** o site.
-Este repositório já vem com um workflow que **publica no GitHub Pages automaticamente** a cada push.
+Aplicativo de prática de japonês para quem está se preparando para o JLPT N5. Reúne atividades e simulados em um site estático, com possibilidade de instalação como aplicativo web nos navegadores compatíveis.
 
-## Opção A — Deploy automático (recomendado)
+**[Abrir N5-Quiz](https://isherlott.github.io/N5-Quiz/)**
 
-1. Crie um repositório **vazio** no GitHub (ex.: `n5-quiz`).
-2. No terminal, dentro desta pasta:
-   ```bash
-   git remote add origin https://github.com/SEU-USUARIO/n5-quiz.git
-   git branch -M main
-   git push -u origin main
-   ```
-3. No GitHub: **Settings → Pages → Source: GitHub Actions**.
-   O workflow `.github/workflows/deploy.yml` roda sozinho e publica o site.
-4. Acesse: `https://SEU-USUARIO.github.io/n5-quiz/`
+## O que você encontra
 
-A partir daí, **todo `git push` na branch `main` faz o deploy automático**.
+- Exercícios de estudo e 11 simulados temáticos, com atividades de compreensão auditiva quando disponíveis.
+- Interface em português e exercícios em japonês.
+- Suporte a PWA por manifesto e service worker. O acesso offline depende de quais recursos o navegador já armazenou; não conte com áudio externo offline.
 
-> Atalho com GitHub CLI (se tiver o `gh` instalado e autenticado):
-> ```bash
-> gh repo create n5-quiz --public --source=. --remote=origin --push
-> ```
-> Depois é só ativar Pages → Source: GitHub Actions.
+Para treinar especificamente partículas, use o [Sakura-Quiz](https://isherlott.github.io/Sakura-Quiz/). São projetos diferentes.
 
-## Opção B — Deploy pela branch (sem Actions)
+## Executar localmente
 
-1. Faça o push (passos 1–2 acima).
-2. **Settings → Pages → Source: Deploy from a branch → Branch: `main` / `(root)`**.
-   O arquivo `.nojekyll` já está incluído para o Pages servir tudo como está.
+A aplicação não exige instalação de dependências nem etapa de build para rodar. Sirva a raiz por HTTP para que recursos de PWA possam funcionar. Por exemplo, com Python 3 instalado:
 
-## Atualizar depois
-
-Edite os arquivos, então:
-```bash
-git add -A && git commit -m "atualiza conteúdo" && git push
+```sh
+python -m http.server --bind 127.0.0.1 8000
 ```
-Como é um PWA com cache (service worker), **abra o site uma vez online** depois do deploy para
-o app instalado pegar a versão nova (a versão do cache muda a cada atualização).
 
-## Arquivos do site
-`index.html` · `data.js` (banco de 5.000 questões) · `exams.js` (11 simulados temáticos, com áudio) ·
-`manifest.webmanifest` · `sw.js` (offline) · ícones · `.nojekyll`
+Abra `http://localhost:8000`. A disponibilidade de instalação e de áudio depende do navegador e dos recursos de cada atividade.
+
+- `index.html`: interface e fluxo de estudo.
+- `data.js` e `exams.js`: banco de exercícios e simulados.
+- `manifest.webmanifest` e `sw.js`: configuração da PWA e cache.
+- [Workflow de deploy](.github/workflows/deploy.yml): publicação no GitHub Pages.
+
+## Projeto e manutenção
+
+Criado no GitHub em **03/06/2026**. O site online está disponível, sem calendário de releases anunciado. É um projeto independente de estudo, não um material oficial do JLPT.
+
+## Reutilização do código e conteúdo
+
+Você pode usar a demo pública para estudar. A versão pública não concede licença aberta para reutilizar, modificar ou redistribuir o código de autoria do mantenedor. Para isso, solicite autorização prévia por e-mail de [iSherlott](https://github.com/iSherlott); valem as condições confirmadas por escrito. Essa autorização não abrange materiais ou áudios de terceiros, que têm suas próprias condições.
